@@ -1,0 +1,126 @@
+.allheader{
+    display: flex;
+    width: 94vw;
+    height: 6.5vh;
+    background-color: #E4E4E7;
+    border-radius: 4.306vw;
+    border: 0.069vw solid #E4E4E7;
+    padding: 1.042vh 2.778vw;
+    margin: 0 auto;
+    box-sizing: border-box;
+    flex-direction: row;
+    top: 50px ;
+    right: 0;
+    left: 0;
+    position: fixed ;
+}
+.headerdiv{
+    display: flex;
+    width:  88.88888vw;
+    height: 4.58vh;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.threeinf{
+    display: flex;
+     width: 18.25vw;
+    height: 1.771vh;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+/*    width: 18.25vw;
+/*    height: 1.771vh;
+/*    justify-content: space-between; */
+}
+
+.info{
+    display: flex;
+    color: #9EA0AA;
+    font-weight: 500;
+    font-size: 0.972vw;
+    line-height: normal;
+    letter-spacing: 0.0875vw;
+/*    width: 4.514vw;
+/*    height: 1.771vh;
+/*    color: #9EA0AA;
+/*    font-weight: 500;
+/*    font-size: 0.972vw;
+/*    line-height: normal;
+/*    letter-spacing: 0.0875vw;
+/*    justify-self: start; */
+}
+
+.headerlogo{
+    display: flex;
+    width: 7.5vw;
+    height: 2.188vh;
+    
+/*    display: flex;
+/*    width: 7.5vw;
+/*    height: 2.188vh;
+/*    justify-self: center; */
+}
+
+.bagpersdiv{
+    display: flex;
+    gap: 1.667vw;
+    width: 18.125vw;
+    height: 4.583vh;
+    justify-content: end;
+    align-items: center;
+/*    display: flex;
+/*    gap: 1.667vw;
+/*    width: 18.125vw;
+/*    height: 4.583vh;
+/*    flex-direction: row;
+/*    justify-items: end; */
+}
+
+.bagdiv{
+    display: inline-flex ;
+    width: 24px;
+    height: 24px;
+    position: relative;
+    align-items: flex-end;
+    justify-content:flex-start;
+    overflow: visible
+   
+}
+
+.notif{
+    display: flex;
+    width: 17px;
+    position: absolute;
+    top: 0px;
+    align-items: center;
+    justify-content: center;
+    left: 10px;
+    height: 17px;
+/*    display: flex;
+/*    width: 1.181vw;
+/*    height: 1.771vh; */
+  
+    gap:10px;
+    display: flex;
+    color: #FFFFfF;
+    z-index: 2;
+    font-size: 10;
+    align-self: left;
+
+}
+
+
+.bagicon{
+    display: flex;
+    width: 18px;
+    height: 20px;
+}
+.personicon{
+    display: flex;
+    min-width: 16px;
+    height: 20px;
+/*    width: 1.667vw;
+/*    height: 2.5vh;
+/*    object-fit: contain; */
+}
