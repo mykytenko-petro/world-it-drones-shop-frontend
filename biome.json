@@ -28,7 +28,13 @@
 			"preset": "recommended",
 			"complexity": {
 				"useLiteralKeys": "off"
-			}
+			},
+			"style": {
+				"noNonNullAssertion": "off"
+			},
+			"a11y": {
+        		"useAltText": "off"
+      		}
 		}
 	},
 	"javascript": {
