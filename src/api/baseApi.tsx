@@ -42,3 +42,10 @@ const baseQueryWithReauth: BaseQueryFn<
     }
     return result
 }
+
+export const baseApi = createApi({
+	reducerPath: "api",
+	tagTypes: [],
+	baseQuery: baseQueryWithReauth,
+	endpoints: () => ({})
+})
