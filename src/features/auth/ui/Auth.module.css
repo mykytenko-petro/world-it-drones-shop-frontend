@@ -1,0 +1,231 @@
+.background{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    width: 31.02vw;        
+    height: auto;
+    min-height: 39.35vh;
+    padding-bottom: 2.68vh;          
+    gap: 0;
+    padding: 0;
+    background-color: #ffffff;
+    border-radius: 0.69vw; 
+    overflow: hidden; 
+}
+.overlay {
+  position: fixed;
+  inset: 0; 
+  display: flex;
+  justify-content: center;
+  align-items: center;     
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+}
+
+.top{
+    display: flex;
+    flex-direction: row;
+    width: 27.76vw;
+    height: 6.69vh;
+    align-items: center;
+    gap: 10px;
+    justify-content: space-between;
+    padding: 0 1.74vw; 
+    
+}
+
+.title{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 16.31vw;
+    height: 3.12vh;
+    font-family: "GT Walsheim Pro", sans-serif;
+    font-weight: 500;       
+    font-size: 1.39vw;   
+    line-height: 3.12vh; 
+    letter-spacing: 0;      
+    text-align: left;
+
+}
+
+.activeTab{
+    color: #0C122A;
+
+}
+.noactiveTab{
+    color: #9EA0AA;
+}
+.close{
+     width: 2.22vw;   
+    height: 3.57vh;      
+    background: none;  
+    border: none;
+}
+
+.middle{
+    display: flex;
+    flex-direction: column;
+    width: 27.76vw;
+    height: 6.69vh;
+    align-items: center;
+    gap: 10px;
+    justify-content: space-between;
+    padding: 0 1.74vw; 
+}
+
+.field{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 26.93vw;    
+    height: 7.13vh;   
+    gap: 0.89vh;    
+    padding: 0;
+    border-radius: 0;
+}
+
+.textauth{
+    width: 100%;            
+    height: 1.78vh;          
+    font-family: "GT Walsheim Pro", sans-serif;
+    font-weight: 400;        
+    font-size: 0.97vw;      
+    line-height: normal;    
+    letter-spacing: 0;       
+    text-align: left;
+    color: #0C122A; 
+}
+
+.input{
+    display: flex;
+    align-items: center;
+    width: 100%;              
+    height: 4.46vh;           
+    gap: 0.69vw;             
+    padding: 0 1.11vw;      
+    box-sizing: border-box;
+    background-color: #ffffff; 
+    border: 1px solid #CED0D4; 
+    border-radius: 0.28vw;    
+}
+.passwordWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 4.46vh;
+  padding: 0 1.11vw;
+  box-sizing: border-box;
+  background-color: #ffffff;
+  border: 1px solid #CED0D4;
+  border-radius: 0.28vw;
+}
+
+.passwordWrapper .input {
+  border: none;
+  padding: 0;
+  height: 100%;
+  outline: none;
+}
+.eye {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.eye img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.forgotPass{
+  align-self: flex-start;  
+  width: auto;            
+  height: 1.78vh;         
+  font-family: "GT Walsheim Pro", sans-serif;
+  font-weight: 400;      
+  font-size: 0.97vw;       
+  line-height: normal;      
+  letter-spacing: 0;       
+  text-align: left;
+  text-decoration: none;
+  color: #9EA0AA;   
+  border-bottom: 1px solid #9EA0AA;       
+}
+
+.buttons{
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;             
+    height: 4.57vh;          
+    gap: 0.69vw;      
+    padding: 0;
+    margin-top: 1.5vh;
+    border-radius: 0;
+}
+
+.errorText {
+  margin: 0;
+  color: #e53935;
+  font-family: "GT Walsheim Pro", sans-serif;
+  font-size: 0.83vw;
+  line-height: 1.2;
+}
+
+
+.errorsBlock {
+  display: flex;
+  flex-direction: column;
+  align-self: flex-start;
+  gap: 0.45vh;
+  min-height: 2vh;
+  margin-top: 0.89vh;
+}
+
+.cancel{
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  width: auto;              
+  height: 4.57vh;              
+  gap: 0.83vw;                 
+  padding: 1.34vh 1.11vw;     
+  box-sizing: border-box;
+  background-color: transparent; 
+  border: 1.5px solid #0C122A;   
+  border-radius: 100px;         
+  color: #0C122A;
+  cursor: pointer;
+}
+
+.submit {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  width: auto;               
+  height: 4.57vh;                
+  gap: 0.97vw;               
+  padding: 1.34vh 1.11vw;        
+  box-sizing: border-box;
+  background-color: #0C122A;     
+  border: none;
+  border-radius: 100px;        
+  color: #ffffff;         
+  cursor: pointer;
+}
