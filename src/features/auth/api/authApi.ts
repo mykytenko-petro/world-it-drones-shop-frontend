@@ -1,10 +1,5 @@
 import { baseApi } from "../../../shared/api/baseApi";
-
-
-export type LoginRequest = {
-	email: string;
-	password: string;
-};
+import type { LoginRequest } from "../model/types";
 
 export const authApi = baseApi.injectEndpoints({
 	endpoints: (builder) => ({
