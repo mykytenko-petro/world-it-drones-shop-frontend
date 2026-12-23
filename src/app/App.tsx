@@ -7,7 +7,7 @@ export default function App() {
 		<BrowserRouter>
 			<Header />
 			<Routes>
-				<Route path="/verify-email" element={<VerifyEmailPage />} />
+				<Route path="/auth/verify-email" element={<VerifyEmailPage />} />
 			</Routes>
 		</BrowserRouter>
 	)
