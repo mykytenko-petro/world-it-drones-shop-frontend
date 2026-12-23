@@ -14,7 +14,8 @@
     "async-mutex": "^0.5.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-redux": "^9.3.2"
+    "react-redux": "^9.3.2",
+    "react-router": "^8.5.5"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",

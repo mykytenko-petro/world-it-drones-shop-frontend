@@ -47,5 +47,14 @@ export const baseApi = createApi({
 	reducerPath: "api",
 	tagTypes: [],
 	baseQuery: baseQueryWithReauth,
-	endpoints: () => ({})
+	endpoints: (builder) => ({
+		me: builder.query<{ id: number; email: string }, void>({
+			query: () => "/auth/me",
+		}),
+		verifyEmail: builder.mutation<{ id: number }, { token: string }>({
+			query: (body) => ({ url: "/auth/verify-email", method: "POST", body }),
+		}),
+	})
 })
+
+export const { useMeQuery, useVerifyEmailMutation } = baseApi

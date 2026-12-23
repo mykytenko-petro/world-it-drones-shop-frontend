@@ -1,10 +1,14 @@
-import { Header } from '../shared/components/layout/Header';
+import { BrowserRouter, Route, Routes } from 'react-router'
+import { Header } from '../shared/components/layout/Header'
+import { VerifyEmailPage } from '../pages/VerifyEmailPage'
 
 export default function App() {
 	return (
-		<>
-			<Header></Header>
-			<div></div>
-		</>
-	);
+		<BrowserRouter>
+			<Header />
+			<Routes>
+				<Route path="/verify-email" element={<VerifyEmailPage />} />
+			</Routes>
+		</BrowserRouter>
+	)
 }
