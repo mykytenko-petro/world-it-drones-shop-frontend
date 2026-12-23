@@ -10,7 +10,7 @@ import { Mutex } from "async-mutex";
 const mutex = new Mutex();
 
 const baseQuery = fetchBaseQuery({
-	baseUrl: "http://localhost:3000",
+	baseUrl: "http://localhost:8000",
 	credentials: "include",
 });
 
@@ -19,12 +19,16 @@ const baseQueryWithReauth: BaseQueryFn<
 	unknown,
 	FetchBaseQueryError
 > = async (args, api, extraOptions) => {
-	await mutex.waitForUnlock();
-	let result = await baseQuery(args, api, extraOptions);
+	await mutex.waitForUnlock(); // wait for unlock
+	
+	let result = await baseQuery(args, api, extraOptions); // creation of base query
 
-	if (result.error && result.error.status === 401) {
-		if (!mutex.isLocked()) {
-			const release = await mutex.acquire();
+	// resolution of reauth
+	if (result.error && result.error.status === 401) { // check of unauthorized error
+		if (!mutex.isLocked()) { // check if mutex unlocked
+			const release = await mutex.acquire(); // lock the mutex
+
+			// trying to refresh token
 			try {
 				const refreshResult = await baseQuery(
 					{
@@ -34,17 +38,25 @@ const baseQueryWithReauth: BaseQueryFn<
 					api,
 					extraOptions,
 				);
+				// if succed getting data
 				if (refreshResult.data) {
 					result = await baseQuery(args, api, extraOptions);
 				}
+			} catch (error) {
+				// if fails report error
+				console.log(error);
 			} finally {
-				release();
+				release(); // in any case we unlock the mutex
 			}
 		} else {
+			// wait for resolution
 			await mutex.waitForUnlock();
+
+			// retry query
 			result = await baseQuery(args, api, extraOptions);
 		}
 	}
+
 	return result;
 };
 
