@@ -3,8 +3,11 @@ import logoheaderImg from "../../../assets/images/header/logoheader.png";
 import bagImg from "../../../assets/images/header/bag.png";
 import notifImg from "../../../assets/images/header/notif.png";
 import personImg from "../../../assets/images/header/person.png";
+import { RegisterForm } from "../../../features/auth/components/RegisterForm";
+import { useState } from "react";
 
 export function Header() {
+	const [isRegisterOpen, setIsRegisterOpen] = useState(false);
 	return (
 		<div className={styles.allheader}>
 			<div className={styles.headerdiv}>
@@ -22,7 +25,15 @@ export function Header() {
 						<img className={styles.notif} src={notifImg} />
 						<span className={styles.notif}>1</span>
 					</div>
-					<img className={styles.personicon} src={personImg} />
+					<button
+        				type="button"
+        				onClick={() => setIsRegisterOpen(true)}
+        				style={{ background: "none", border: "none", cursor: "pointer" }}
+        				aria-label="Відкрити вікно реєстрації">
+        				{<img className={styles.personicon} src={personImg} />}
+        			</button>
+					{isRegisterOpen && (
+        				<RegisterForm onClose={() => setIsRegisterOpen(false)} />)}
 				</div>
 			</div>
 		</div>
