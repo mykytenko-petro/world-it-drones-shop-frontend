@@ -6,12 +6,14 @@ import notifImg from "../../../assets/images/header/notif.png";
 import personImg from "../../../assets/images/header/person.png";
 import { AuthModal } from "../../../features/auth/ui/modals/AuthModal";
 import { useGetMeQuery } from "../../../features/auth/api/authApi";
+import { RegisterForm } from "../../../features/auth/components/RegisterForm";
 
 export function Header() {
 	const [isAuthOpen, setIsAuthOpen] = useState(false);
 
 	useGetMeQuery();
 
+	const [isRegisterOpen, setIsRegisterOpen] = useState(false);
 	return (
 		<>
 			<div className={styles.allheader}>
@@ -30,7 +32,10 @@ export function Header() {
 							<img className={styles.notif} src={notifImg} />
 							<span className={styles.notif}>1</span>
 						</div>
-						<button type="button" onClick={() => setIsAuthOpen(true)}>
+						<button
+							type="button"
+							onClick={() => setIsAuthOpen(true)}
+						>
 							<img
 								className={styles.personicon}
 								src={personImg}
@@ -38,6 +43,23 @@ export function Header() {
 							/>
 						</button>
 					</div>
+					<button
+						type="button"
+						onClick={() => setIsRegisterOpen(true)}
+						style={{
+							background: "none",
+							border: "none",
+							cursor: "pointer",
+						}}
+						aria-label="Відкрити вікно реєстрації"
+					>
+						{<img className={styles.personicon} src={personImg} />}
+					</button>
+					{isRegisterOpen && (
+						<RegisterForm
+							onClose={() => setIsRegisterOpen(false)}
+						/>
+					)}
 				</div>
 			</div>
 
