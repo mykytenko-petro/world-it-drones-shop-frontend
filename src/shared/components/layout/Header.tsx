@@ -1,14 +1,15 @@
 import { useState } from "react";
-import { useGetMeQuery } from "../../api/userApi";
 import styles from "./HeaderMain.module.css";
 import logoheaderImg from "../../../assets/images/header/logoheader.png";
 import bagImg from "../../../assets/images/header/bag.png";
 import notifImg from "../../../assets/images/header/notif.png";
 import personImg from "../../../assets/images/header/person.png";
-import { Authorisation } from "../../../features/auth/ui/modals/AuthModal";
+import { AuthModal } from "../../../features/auth/ui/modals/AuthModal";
+import { useGetMeQuery } from "../../../features/auth/api/authApi";
 
 export function Header() {
 	const [isAuthOpen, setIsAuthOpen] = useState(false);
+
 	useGetMeQuery();
 
 	return (
@@ -29,17 +30,18 @@ export function Header() {
 							<img className={styles.notif} src={notifImg} />
 							<span className={styles.notif}>1</span>
 						</div>
-						<img
-							className={styles.personicon}
-							src={personImg}
-							onClick={() => setIsAuthOpen(true)}
-							style={{ cursor: "pointer" }}
-						/>
+						<button type="button" onClick={() => setIsAuthOpen(true)}>
+							<img
+								className={styles.personicon}
+								src={personImg}
+								style={{ cursor: "pointer" }}
+							/>
+						</button>
 					</div>
 				</div>
 			</div>
 
-			{isAuthOpen && <Authorisation onClose={() => setIsAuthOpen(false)} />}
+			{isAuthOpen && <AuthModal onClose={() => setIsAuthOpen(false)} />}
 		</>
 	);
 }

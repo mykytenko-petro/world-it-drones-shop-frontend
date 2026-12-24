@@ -2,20 +2,20 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import type { FetchBaseQueryError } from "@reduxjs/toolkit/query";
 import styles from "./AuthModal.module.css";
-import closeImg from "../../../assets/images/auth/close.png";
-import eyeImg from "../../../assets/images/auth/eye.png";
+import closeImg from "../../../../assets/images/auth/close.png";
+import eyeImg from "../../../../assets/images/auth/eye.png";
 import { useLoginMutation } from "../../api/authApi";
 
-interface AuthorisationProps {
+interface AuthModalProps {
 	onClose?: () => void;
 }
 
 interface LoginValues {
 	email: string;
 	password: string;
-};
+}
 
-export function Authorisation({ onClose }: AuthorisationProps) {
+export function AuthModal({ onClose }: AuthModalProps) {
 	const [showPassword, setShowPassword] = useState(false);
 
 	const {
@@ -122,7 +122,7 @@ export function Authorisation({ onClose }: AuthorisationProps) {
 						</div>
 					</div>
 
-					<a className={styles.forgotPass}>Забули пароль?</a>
+					<p className={styles.forgotPass}>Забули пароль?</p>
 
 					<div className={styles.errorsBlock}>
 						{errors.email && (
