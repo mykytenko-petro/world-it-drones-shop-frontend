@@ -1,3 +1,4 @@
+import { useState } from "react";
 import closeImg from "../../../../assets/images/auth/close.png";
 import eyeImg from "../../../../assets/images/auth/eye.png";
 import Modal from "../../../../shared/components/ui/Modal";
@@ -8,69 +9,79 @@ interface AuthModalProps {
 	onClose: () => void;
 }
 
+type Status = "Authorization" | "Registration" | "Success";
+
 export function AuthModal({ isOpen, onClose }: AuthModalProps) {
+	const [status, setStatus] = useState<Status>("Authorization");
+
+	const headers = {
+		Authorization: <div>2232</div>,
+		Registration: <div></div>,
+		Success: <div></div>,
+	};
+
 	return (
 		<Modal isOpen={isOpen} onClose={onClose}>
-			<div className={styles.background}>
-				<div className={styles.top}>
-					<div className={styles.title}>
-						<span className={styles.activeTab}>Авторизація</span>
-						<span> / </span>
-						<span className={styles.noactiveTab}>Реєстрація</span>
-					</div>
-					<button
-						type="button"
-						className={styles.close}
-						onClick={onClose}
-					>
-						<img src={closeImg} alt="Close" />
-					</button>
+			<div className={styles.header}>{headers[status]}</div>
+
+			{/* <div className={styles.top}>
+				<div className={styles.title}>
+					<span className={styles.activeTab}>Авторизація</span>
+					<span> / </span>
+					<span className={styles.noactiveTab}>Реєстрація</span>
+				</div>
+				<button
+					type="button"
+					className={styles.close}
+					onClick={onClose}
+				>
+					<img src={closeImg} alt="Close" />
+				</button>
+			</div>
+
+			<form className={styles.middle} noValidate>
+				<div className={styles.field}>
+					<div className={styles.textauth}>Email</div>
+					<input
+						className={styles.input}
+						id="email"
+						type="email"
+						placeholder="Введіть email"
+					/>
 				</div>
 
-				<form className={styles.middle} noValidate>
-					<div className={styles.field}>
-						<div className={styles.textauth}>Email</div>
+				<div className={styles.field}>
+					<div className={styles.textauth}>Пароль</div>
+					<div className={styles.passwordWrapper}>
 						<input
 							className={styles.input}
-							id="email"
-							type="email"
-							placeholder="Введіть email"
+							id="password"
+							type="password"
+							placeholder="Введіть пароль"
 						/>
-					</div>
-
-					<div className={styles.field}>
-						<div className={styles.textauth}>Пароль</div>
-						<div className={styles.passwordWrapper}>
-							<input
-								className={styles.input}
-								id="password"
-								type="password"
-								placeholder="Введіть пароль"
-							/>
-							<button type="button" className={styles.eye}>
-								<img src={eyeImg} alt="Toggle password" />
-							</button>
-						</div>
-					</div>
-
-					<p className={styles.forgotPass}>Забули пароль?</p>
-
-					<div className={styles.errorsBlock} />
-
-					<div className={styles.buttons}>
-						<button
-							type="button"
-							className={styles.cancel}
-							onClick={onClose}
-						>
-							СКАСУВАТИ
-						</button>
-						<button type="submit" className={styles.submit}>
-							УВІЙТИ
+						<button type="button" className={styles.eye}>
+							<img src={eyeImg} alt="Toggle password" />
 						</button>
 					</div>
-				</form>
-			</div>
+				</div>
+
+				<p className={styles.forgotPass}>Забули пароль?</p>
+
+				<div className={styles.errorsBlock} />
+
+				<div className={styles.buttons}>
+					<button
+						type="button"
+						className={styles.cancel}
+						onClick={onClose}
+					>
+						СКАСУВАТИ
+					</button>
+					<button type="submit" className={styles.submit}>
+						УВІЙТИ
+					</button>
+				</div>
+			</form> */}
 		</Modal>
 	);
 }
