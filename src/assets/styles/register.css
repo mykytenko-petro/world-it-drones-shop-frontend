@@ -1,163 +1,199 @@
 .modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: #0C122AB2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
+	position: fixed;
+	top: 0;
+	left: 0;
+
+	display: flex;
+
+	flex-direction: column;
+
+	align-items: center;
+	justify-content: center;
+
+	width: 100%;
+	height: 100%;
+
+	background: #0c122ab2;
 }
 
 .modal-box {
-  width: 100%;
-  max-width: 31vw;
-  max-height: 62.5vh;
-  background: #FFFFFF;
-  padding: 1.7vh 1.6vw;
-  gap: 4.9vh;
-  border-radius: 0.9vh;
+	gap: 4.9vh;
+
+	width: 100%;
+	max-width: 31vw;
+	max-height: 62.5vh;
+
+	padding: 1.7vh 1.6vw;
+
+	background: #ffffff;
+	border-radius: 0.9vh;
 }
 
 .modal-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+	display: flex;
+
+	align-items: center;
+	justify-content: space-between;
 }
 
 .modal-top h2 {
-  margin: 0;
-  font-size: 1.9vh;
+	margin: 0;
+
+	font-size: 1.9vh;
 }
 
 .modal-top span {
-  color: #9EA0AA;
-  font-weight: 500;
+	font-weight: 500;
+
+	color: #9ea0aa;
 }
 
 .modal-top button {
-  background: none;
-  border: none;
+	background: none;
+	border: none;
 }
 
 .modal-top button img {
-  width: 2.22vw;
-  height: 3.6vh;
-  cursor: pointer;
+	width: 2.22vw;
+	height: 3.6vh;
+
+	cursor: pointer;
 }
 
 .form-a {
-  display: flex;
-  flex-direction: column;
-  padding: 1.7vh 0vw;
-  gap: 1.6vh;
+	display: flex;
+
+	flex-direction: column;
+
+	gap: 1.6vh;
+
+	padding: 1.7vh 0vw;
 }
 .field {
-  gap: 0.9vh;
+	gap: 0.9vh;
 }
 
-
 .field input {
-  width: 100%;
-  height: 4.46vh;
-  padding: 1.1vh 1.1vw;
-  border: 1px solid #CED0D4;
-  border-radius: 4px;
-  box-sizing: border-box;
+	box-sizing: border-box;
+
+	width: 100%;
+	height: 4.46vh;
+
+	padding: 1.1vh 1.1vw;
+
+	border: 1px solid #ced0d4;
+	border-radius: 4px;
 }
 
 .field small {
-  color: #dc2626;
+	color: #dc2626;
 }
 
 .pass-box {
-  position: relative;
+	position: relative;
 }
 
 .pass-box input {
-  padding-right: 2.4vw;
+	padding-right: 2.4vw;
 }
 
 .pass-box button {
-  position: absolute;
-  right: 0.7vw;
-  top: 50%;
-  transform: translateY(-50%);
-  background: none;
-  border: none;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  padding: 0;
+	position: absolute;
+	top: 50%;
+	right: 0.7vw;
+
+	display: flex;
+
+	align-items: center;
+
+	padding: 0;
+
+	cursor: pointer;
+
+	background: none;
+	border: none;
+
+	transform: translateY(-50%);
 }
 
 .pass-box button img {
-  width: 1.1vw;
-  height: 1.7vh;
+	width: 1.1vw;
+	height: 1.7vh;
 }
 
 .login-link {
-  color: #9EA0AA;
+	color: #9ea0aa;
 }
 
 .actions {
-  display: flex;
-  flex-direction: column;
+	display: flex;
 
+	flex-direction: column;
 }
 
 .actions .buttons {
-    gap: 0.7vw;
-    display: flex;
-    flex-direction: row;
+	display: flex;
+
+	flex-direction: row;
+
+	gap: 0.7vw;
 }
 
-.actions .buttons button{
-  height: 4.8vh;
-  border-radius: 100px;
-  font-size: 1.1vw;
-  font-weight: 500;
-  text-transform: uppercase;
-  cursor: pointer;
-  border: 1.5px solid #0C122A;
+.actions .buttons button {
+	height: 4.8vh;
+
+	font-size: 1.1vw;
+	font-weight: 500;
+
+	text-transform: uppercase;
+
+	cursor: pointer;
+
+	border: 1.5px solid #0c122a;
+	border-radius: 100px;
 }
 
 .btn-cancel {
-  padding: 1.3vh 1.1vw;
-  background: #FFFFFF;
+	padding: 1.3vh 1.1vw;
+
+	background: #ffffff;
 }
 
 .btn-submit {
-  background: #0C122A;
-  color: #FFFFFF;
+	color: #ffffff;
+
+	background: #0c122a;
 }
 
 .terms {
-  color: #9EA0AA;
+	color: #9ea0aa;
 }
 
 .terms a {
-  color:#B62D11;
+	color: #b62d11;
 }
 
-
 .btn-submit:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
+	cursor: not-allowed;
+
+	opacity: 0.7;
 }
 
 .spinner {
-  display: inline-block;
-  width: 1.1vw;
-  height: 1.7vh;
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  border-top-color: #fff;
-  border-radius: 50%;
-  animation: spin 0.7s linear infinite;
+	display: inline-block;
+
+	width: 1.1vw;
+	height: 1.7vh;
+
+	border: 2px solid rgba(255, 255, 255, 0.3);
+	border-top-color: #fff;
+	border-radius: 50%;
+
+	animation: spin 0.7s linear infinite;
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+	to {
+		transform: rotate(360deg);
+	}
 }

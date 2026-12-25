@@ -1,10 +1,10 @@
+import type { FetchBaseQueryError } from "@reduxjs/toolkit/query";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import type { FetchBaseQueryError } from "@reduxjs/toolkit/query";
-import styles from "./AuthModal.module.css";
 import closeImg from "../../../../assets/images/auth/close.png";
 import eyeImg from "../../../../assets/images/auth/eye.png";
 import { useLoginMutation } from "../../api/authApi";
+import styles from "./AuthModal.module.css";
 
 interface AuthModalProps {
 	onClose?: () => void;
