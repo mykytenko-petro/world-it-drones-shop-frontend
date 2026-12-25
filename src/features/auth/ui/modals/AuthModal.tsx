@@ -1,10 +1,10 @@
+import type { FetchBaseQueryError } from "@reduxjs/toolkit/query";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import type { FetchBaseQueryError } from "@reduxjs/toolkit/query";
-import styles from "./AuthModal.module.css";
 import closeImg from "../../../../assets/images/auth/close.png";
 import eyeImg from "../../../../assets/images/auth/eye.png";
 import { useLoginMutation } from "../../api/authApi";
+import styles from "./AuthModal.module.css";
 
 interface AuthModalProps {
 	onClose?: () => void;
@@ -53,109 +53,109 @@ export function AuthModal({ onClose }: AuthModalProps) {
 		}
 	}
 
-return (
-    <>
-        <div className={styles.top}>
-					<div className={styles.title}>
-						<span className={styles.activeTab}>Авторизація</span>
-						<span> / </span>
-						<span className={styles.noactiveTab}>Реєстрація</span>
-					</div>
-					<button
-						type="button"
-						className={styles.close}
-						onClick={onClose}
-					>
-						<img src={closeImg} alt="Close" />
-					</button>
+	return (
+		<>
+			<div className={styles.top}>
+				<div className={styles.title}>
+					<span className={styles.activeTab}>Авторизація</span>
+					<span> / </span>
+					<span className={styles.noactiveTab}>Реєстрація</span>
+				</div>
+				<button
+					type="button"
+					className={styles.close}
+					onClick={onClose}
+				>
+					<img src={closeImg} alt="Close" />
+				</button>
+			</div>
+
+			<form
+				className={styles.middle}
+				noValidate
+				onSubmit={handleSubmit(onSubmit)}
+			>
+				<div className={styles.field}>
+					<div className={styles.textauth}>Email</div>
+					<input
+						className={styles.input}
+						id="email"
+						type="email"
+						placeholder="Введіть email"
+						{...register("email", {
+							required: "Введіть email",
+							maxLength: {
+								value: 254,
+								message: "Email занадто довгий",
+							},
+							pattern: {
+								value: /^\S+@\S+\.\S+$/,
+								message: "Некоректний email",
+							},
+						})}
+					/>
 				</div>
 
-				<form
-					className={styles.middle}
-					noValidate
-					onSubmit={handleSubmit(onSubmit)}
-				>
-					<div className={styles.field}>
-						<div className={styles.textauth}>Email</div>
+				<div className={styles.field}>
+					<div className={styles.textauth}>Пароль</div>
+					<div className={styles.passwordWrapper}>
 						<input
 							className={styles.input}
-							id="email"
-							type="email"
-							placeholder="Введіть email"
-							{...register("email", {
-								required: "Введіть email",
-								maxLength: {
-									value: 254,
-									message: "Email занадто довгий",
-								},
-								pattern: {
-									value: /^\S+@\S+\.\S+$/,
-									message: "Некоректний email",
-								},
+							id="password"
+							type={showPassword ? "text" : "password"}
+							placeholder="Введіть пароль"
+							{...register("password", {
+								required: "Введіть пароль",
 							})}
 						/>
-					</div>
-
-					<div className={styles.field}>
-						<div className={styles.textauth}>Пароль</div>
-						<div className={styles.passwordWrapper}>
-							<input
-								className={styles.input}
-								id="password"
-								type={showPassword ? "text" : "password"}
-								placeholder="Введіть пароль"
-								{...register("password", {
-									required: "Введіть пароль",
-								})}
-							/>
-							<button
-								type="button"
-								className={styles.eye}
-								onClick={() => setShowPassword((prev) => !prev)}
-							>
-								<img src={eyeImg} alt="Toggle password" />
-							</button>
-						</div>
-					</div>
-
-					<p className={styles.forgotPass}>Забули пароль?</p>
-
-					<div className={styles.errorsBlock}>
-						{errors.email && (
-							<p className={styles.errorText}>
-								{errors.email.message}
-							</p>
-						)}
-						{errors.password && (
-							<p className={styles.errorText}>
-								{errors.password.message}
-							</p>
-						)}
-						{errors.root && (
-							<p className={styles.errorText}>
-								{errors.root.message}
-							</p>
-						)}
-					</div>
-
-					<div className={styles.buttons}>
 						<button
 							type="button"
-							className={styles.cancel}
-							onClick={onClose}
-							disabled={isLoading}
+							className={styles.eye}
+							onClick={() => setShowPassword((prev) => !prev)}
 						>
-							СКАСУВАТИ
-						</button>
-						<button
-							type="submit"
-							className={styles.submit}
-							disabled={isLoading}
-						>
-							{isLoading ? "ВХІД..." : "УВІЙТИ"}
+							<img src={eyeImg} alt="Toggle password" />
 						</button>
 					</div>
-        </form>
-    </>
-);
+				</div>
+
+				<p className={styles.forgotPass}>Забули пароль?</p>
+
+				<div className={styles.errorsBlock}>
+					{errors.email && (
+						<p className={styles.errorText}>
+							{errors.email.message}
+						</p>
+					)}
+					{errors.password && (
+						<p className={styles.errorText}>
+							{errors.password.message}
+						</p>
+					)}
+					{errors.root && (
+						<p className={styles.errorText}>
+							{errors.root.message}
+						</p>
+					)}
+				</div>
+
+				<div className={styles.buttons}>
+					<button
+						type="button"
+						className={styles.cancel}
+						onClick={onClose}
+						disabled={isLoading}
+					>
+						СКАСУВАТИ
+					</button>
+					<button
+						type="submit"
+						className={styles.submit}
+						disabled={isLoading}
+					>
+						{isLoading ? "ВХІД..." : "УВІЙТИ"}
+					</button>
+				</div>
+			</form>
+		</>
+	);
 }

@@ -1,11 +1,19 @@
 import { baseApi } from "../../../shared/api/baseApi";
-import type { LoginRequest, UserResponse } from "../types/auth.types";
+import type {
+	LoginRequest,
+	RegisterRequest,
+	RegisterResponse,
+	UserResponse,
+} from "../types/auth.types";
 
 export const authApi = baseApi.injectEndpoints({
 	endpoints: (builder) => ({
-		getMe: builder.query<UserResponse, void>({
-			query: () => "/auth/me",
-			providesTags: ["Auth"],
+		register: builder.mutation<RegisterResponse, RegisterRequest>({
+			query: (data) => ({
+				url: "/user/register",
+				method: "POST",
+				body: data,
+			}),
 		}),
 		login: builder.mutation<void, LoginRequest>({
 			query: (data) => ({
@@ -15,10 +23,23 @@ export const authApi = baseApi.injectEndpoints({
 			}),
 			invalidatesTags: ["Auth"],
 		}),
+		logout: builder.mutation<void, void>({
+			query: () => ({
+				url: "/user/logout",
+				method: "POST",
+			}),
+			invalidatesTags: ["Auth"],
+		}),
+		getMe: builder.query<UserResponse, void>({
+			query: () => "/auth/me",
+			providesTags: ["Auth"],
+		}),
 	}),
 });
 
-export const { 
+export const {
 	useLoginMutation,
-	useGetMeQuery
+	useRegisterMutation,
+	useLogoutMutation,
+	useGetMeQuery,
 } = authApi;

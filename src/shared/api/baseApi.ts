@@ -1,9 +1,9 @@
 import {
-	createApi,
-	fetchBaseQuery,
 	type BaseQueryFn,
+	createApi,
 	type FetchArgs,
 	type FetchBaseQueryError,
+	fetchBaseQuery,
 } from "@reduxjs/toolkit/query/react";
 import { Mutex } from "async-mutex";
 
@@ -20,12 +20,14 @@ const baseQueryWithReauth: BaseQueryFn<
 	FetchBaseQueryError
 > = async (args, api, extraOptions) => {
 	await mutex.waitForUnlock(); // wait for unlock
-	
+
 	let result = await baseQuery(args, api, extraOptions); // creation of base query
 
 	// resolution of reauth
-	if (result.error && result.error.status === 401) { // check of unauthorized error
-		if (!mutex.isLocked()) { // check if mutex unlocked
+	if (result.error && result.error.status === 401) {
+		// check of unauthorized error
+		if (!mutex.isLocked()) {
+			// check if mutex unlocked
 			const release = await mutex.acquire(); // lock the mutex
 
 			// trying to refresh token
