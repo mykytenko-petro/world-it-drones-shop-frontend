@@ -1,6 +1,7 @@
 import { useEffect } from "react"
 import { Link, useSearchParams } from "react-router"
-import { useMeQuery, useVerifyEmailMutation } from "../api/baseApi"
+import { useMeQuery, useVerifyEmailMutation } from "../shared/api/baseApi"
+import XItem from "../shared/components/icons/XIcon"
 
 export function VerifyEmailPage() {
 	const [params] = useSearchParams()
@@ -12,34 +13,38 @@ export function VerifyEmailPage() {
 	useEffect(() => {
 		if (!token) return
 		verifyEmail({ token }).unwrap().then(() => refetch())
-	}, [token])
+	}, [token, verifyEmail, refetch])
+
+	let text = "Підтверджуємо пошту..."
+	let btnText = ""
 
 	if (!token) {
-		return (
-			<div>
-				<p>У посиланні немає токена підтвердження.</p>
-				<Link to="/">На головну</Link>
-			</div>
-		)
-	}
-
-	if (isError) {
-		return (
-			<div>
-				<p>Посилання застаріло або вже використане.</p>
-				<Link to="/">На головну</Link>
-			</div>
-		)
-	}
-
-	if (!isSuccess) {
-		return <p>Підтверджуємо пошту...</p>
+		text = "У посиланні немає токена підтвердження."
+		btnText = "На головну"
+	} else if (isError) {
+		text = "Посилання застаріло або вже використане."
+		btnText = "На головну"
+	} else if (isSuccess) {
+		text = "Акаунт успішно створено!"
+		btnText = "Перейти на сайт"
 	}
 
 	return (
-		<div>
-			<h2>Акаунт успішно створено!</h2>
-			<Link to="/">Перейти на сайт</Link>
+		<div className="backdrop">
+			<div className="modal">
+				<div className="modal-top">
+					<h2>Реєстрація</h2>
+					<Link to="/" className="close-btn" aria-label="Закрити">
+						<XItem></XItem>
+					</Link>
+				</div>
+				<p>{text}</p>
+				{btnText && (
+					<Link to="/" className="modal-btn">
+						{btnText}
+					</Link>
+				)}
+			</div>
 		</div>
 	)
 }

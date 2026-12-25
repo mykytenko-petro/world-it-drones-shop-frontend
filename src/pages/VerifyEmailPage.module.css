@@ -1,0 +1,85 @@
+@font-face {
+	font-family: "GT Walsheim Pro";
+	src: url("../assets/fonts/GTWalsheimPro-Medium.woff2") format("woff2");
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+
+.verify-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 9999;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 16px;
+	background: rgba(12, 18, 42, 0.45);
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
+	box-sizing: border-box;
+	font-family: "GT Walsheim Pro", sans-serif;
+}
+
+.verify-box {
+	width: 447px;
+	max-width: 100%;
+	min-height: 193px;
+	background: #FFFFFF;
+	border-radius: 10px;
+	padding: 20px 24px 24px;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.verify-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+}
+
+.verify-head h2 {
+	margin: 0;
+	font-size: 20px;
+	font-weight: 500;
+	line-height: 1.2;
+	color: #0C122A;
+}
+
+.verify-close {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+	text-decoration: none;
+}
+
+.verify-box p {
+	margin: 24px 0 28px;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1.4;
+	color: #9EA0AA;
+}
+
+.verify-action {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	align-self: flex-start;
+	height: 36px;
+	padding: 0 20px;
+	border-radius: 999px;
+	background: #0C122A;
+	color: #FFFFFF;
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	text-decoration: none;
+	box-sizing: border-box;
+}

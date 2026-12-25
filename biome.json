@@ -33,8 +33,9 @@
 				"noNonNullAssertion": "off"
 			},
 			"a11y": {
-        		"useAltText": "off"
-      		}
+				"useAltText": "off",
+				"noSvgWithoutTitle":"off"
+			}
 		}
 	},
 	"javascript": {
