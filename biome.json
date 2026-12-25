@@ -33,8 +33,9 @@
 				"noNonNullAssertion": "off"
 			},
 			"a11y": {
-        		"useAltText": "off"
-      		}
+				"useAltText": "off",
+				"noSvgWithoutTitle": "off"
+			}
 		}
 	},
 	"javascript": {
@@ -54,14 +55,6 @@
 		"formatter": {
 			"indentScriptAndStyle": false,
 			"selfCloseVoidElements": "always"
-		}
-	},
-	"assist": {
-		"enabled": true,
-		"actions": {
-			"source": {
-				"organizeImports": "off"
-			}
 		}
 	}
 }

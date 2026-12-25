@@ -1,0 +1,10 @@
+@font-face {
+	font-family: "GT Walsheim Pro";
+	font-style: normal;
+	font-weight: 500;
+
+	letter-spacing: 0.09em;
+
+	src: url("../../assets/fonts/GTWalsheimProRegular.woff2") format("woff2");
+	font-display: swap;
+}

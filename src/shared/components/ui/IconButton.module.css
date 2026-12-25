@@ -1,0 +1,15 @@
+.iconButton {
+	display: inline-flex;
+
+	align-items: center;
+	justify-content: center;
+
+	color: inherit;
+
+	cursor: pointer;
+
+	background: transparent;
+	border: none;
+
+	transition: background-color 0.15s ease;
+}

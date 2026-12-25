@@ -1,30 +1,40 @@
-import styles from "./HeaderMain.module.css";
+import { useState } from "react";
+import { Link } from "react-router";
+import CartIcon from "../../../assets/icons/header/cart.svg?react";
+import UserIcon from "../../../assets/icons/header/user.svg?react";
 import logoheaderImg from "../../../assets/images/header/logoheader.png";
-import bagImg from "../../../assets/images/header/bag.png";
-import notifImg from "../../../assets/images/header/notif.png";
-import personImg from "../../../assets/images/header/person.png";
+import { AuthModal } from "../../../features/auth/ui/modals/AuthModal";
+import { IconButton } from "../ui/IconButton";
+import styles from "./HeaderMain.module.css";
 
 export function Header() {
+	const [isAuthOpen, setIsAuthOpen] = useState(false);
+
 	return (
-		<div className={styles.allheader}>
-			<div className={styles.headerdiv}>
-				<div className={styles.threeinf}>
-					<div className={styles.info}>КАТАЛОГ</div>
-					<div className={styles.info}>ПРО НАС</div>
-					<div className={styles.info}>КОНТАКТИ</div>
-				</div>
-				<div className={styles.headerlogo}>
+		<>
+			<div className={styles.header}>
+				<nav className={styles.pageLinkContainer}>
+					<Link to="/">КАТАЛОГ</Link>
+					<Link to="/">ПРО НАС</Link>
+					<Link to="/">КОНТАКТИ</Link>
+				</nav>
+
+				<Link to="/" className={styles.headerlogo}>
 					<img src={logoheaderImg} />
-				</div>
-				<div className={styles.bagpersdiv}>
-					<div className={styles.bagdiv}>
-						<img className={styles.bagicon} src={bagImg} />
-						<img className={styles.notif} src={notifImg} />
-						<span className={styles.notif}>1</span>
-					</div>
-					<img className={styles.personicon} src={personImg} />
-				</div>
+				</Link>
+
+				<nav className={styles.iconContainer}>
+					<IconButton>
+						<CartIcon />
+					</IconButton>
+
+					<IconButton onClick={() => setIsAuthOpen(true)}>
+						<UserIcon />
+					</IconButton>
+				</nav>
 			</div>
-		</div>
+
+			{isAuthOpen && <AuthModal onClose={() => setIsAuthOpen(false)} />}
+		</>
 	);
 }
