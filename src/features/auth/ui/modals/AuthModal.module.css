@@ -1,4 +1,16 @@
-.background {
+dialog {
+	width: 31.02vw;
+
+	margin: auto;
+}
+
+dialog::backdrop {
+	background-color: #0C122AB3;
+
+	backdrop-filter: blur(8px);
+}
+
+/* .background {
 	display: flex;
 
 	flex-direction: column;
@@ -20,6 +32,7 @@
 	background-color: #ffffff;
 	border-radius: 0.69vw;
 }
+
 .overlay {
 	position: fixed;
 	inset: 0;
@@ -341,4 +354,4 @@
 	to {
 		transform: rotate(360deg);
 	}
-}
+} */

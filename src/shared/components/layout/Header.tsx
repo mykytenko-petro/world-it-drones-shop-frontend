@@ -34,7 +34,7 @@ export function Header() {
 				</nav>
 			</div>
 
-			{isAuthOpen && <AuthModal onClose={() => setIsAuthOpen(false)} />}
+			<AuthModal isOpen={isAuthOpen} onClose={() => setIsAuthOpen(false)} />
 		</>
 	);
 }
