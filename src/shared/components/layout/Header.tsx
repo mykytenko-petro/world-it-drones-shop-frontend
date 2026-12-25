@@ -6,6 +6,7 @@ import notifImg from "../../../assets/images/header/notif.png";
 import personImg from "../../../assets/images/header/person.png";
 import { AuthModal } from "../../../features/auth/ui/modals/AuthModal";
 import { useGetMeQuery } from "../../../features/auth/api/authApi";
+import { Modal } from "../../ui/Modal/Modal";
 
 export function Header() {
 	const [isAuthOpen, setIsAuthOpen] = useState(false);
@@ -41,7 +42,13 @@ export function Header() {
 				</div>
 			</div>
 
-			{isAuthOpen && <AuthModal onClose={() => setIsAuthOpen(false)} />}
+			<Modal
+    isOpen={isAuthOpen}
+    onClose={() => setIsAuthOpen(false)}
+    title="Авторизація"
+>
+    <AuthModal onClose={() => setIsAuthOpen(false)} />
+</Modal>
 		</>
 	);
 }

@@ -1,247 +1,198 @@
-.background {
-	display: flex;
-	flex-direction: column;
-	justify-content: flex-start;
-	align-items: center;
-	width: 31.02vw;
-	height: auto;
-	min-height: 39.35vh;
-	padding-bottom: 2.68vh;
-	gap: 0;
-	padding: 0;
-	background-color: #ffffff;
-	border-radius: 0.69vw;
-	overflow: hidden;
-}
-.overlay {
-	position: fixed;
-	inset: 0;
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	backdrop-filter: blur(8px);
-	z-index: 1000;
-}
-
 .top {
-	display: flex;
-	flex-direction: row;
-	width: 27.76vw;
-	height: 6.69vh;
-	align-items: center;
-	gap: 10px;
-	justify-content: space-between;
-	padding: 0 1.74vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 3.56vh;
 }
 
 .title {
-	display: flex;
-	flex-direction: row;
-	justify-content: center;
-	align-items: center;
-	gap: 10px;
-	width: 16.31vw;
-	height: 3.12vh;
-	font-family: "GT Walsheim Pro", sans-serif;
-	font-weight: 500;
-	font-size: 1.39vw;
-	line-height: 3.12vh;
-	letter-spacing: 0;
-	text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.35vw;
+    font-family: var(--font-primary);
+    font-weight: 500;
+    font-size: 1.39vw;
+    line-height: 1.2;
 }
 
 .activeTab {
-	color: #0c122a;
+    color: var(--color-text);
 }
+
 .noactiveTab {
-	color: #9ea0aa;
+    color: var(--color-secondary);
 }
+
 .close {
-	width: 2.22vw;
-	height: 3.57vh;
-	background: none;
-	border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 1.67vw;
+    height: 1.67vw;
+    background: none;
+    border: none;
+    cursor: pointer;
 }
 
 .middle {
-	display: flex;
-	flex-direction: column;
-	width: 27.76vw;
-	height: 6.69vh;
-	align-items: center;
-	gap: 10px;
-	justify-content: space-between;
-	padding: 0 1.74vw;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: var(--gap);
 }
 
 .field {
-	display: flex;
-	flex-direction: column;
-	align-items: flex-start;
-	width: 26.93vw;
-	height: 7.13vh;
-	gap: 0.89vh;
-	padding: 0;
-	border-radius: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    gap: 0.89vh;
 }
 
 .textauth {
-	width: 100%;
-	height: 1.78vh;
-	font-family: "GT Walsheim Pro", sans-serif;
-	font-weight: 400;
-	font-size: 0.97vw;
-	line-height: normal;
-	letter-spacing: 0;
-	text-align: left;
-	color: #0c122a;
+    width: 100%;
+    font-family: var(--font-primary);
+    font-weight: 400;
+    font-size: 0.97vw;
+    line-height: 1.2;
+    color: var(--color-text);
 }
 
 .input {
-	display: flex;
-	align-items: center;
-	width: 100%;
-	height: 4.46vh;
-	gap: 0.69vw;
-	padding: 0 1.11vw;
-	box-sizing: border-box;
-	background-color: #ffffff;
-	border: 1px solid #ced0d4;
-	border-radius: 0.28vw;
+    width: 100%;
+    height: 4.46vh;
+    padding: 0 1.11vw;
+    font-family: var(--font-primary);
+    font-size: 1.11vw;
+    font-weight: 400;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    border: 0.07vw solid var(--color-border);
+    border-radius: 0.28vw;
 }
+
+.input::placeholder {
+    color: var(--color-secondary);
+}
+
 .passwordWrapper {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	width: 100%;
-	height: 4.46vh;
-	padding: 0 1.11vw;
-	box-sizing: border-box;
-	background-color: #ffffff;
-	border: 1px solid #ced0d4;
-	border-radius: 0.28vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 4.46vh;
+    padding: 0 1.11vw;
+    background-color: var(--color-bg);
+    border: 0.07vw solid var(--color-border);
+    border-radius: 0.28vw;
 }
 
 .passwordWrapper .input {
-	border: none;
-	padding: 0;
-	height: 100%;
-	outline: none;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: none;
+    outline: none;
 }
+
+.passwordWrapper:focus-within {
+    border-color: var(--color-text);
+}
+
 .eye {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: 16px;
-	height: 16px;
-	padding: 0;
-	border: none;
-	background: transparent;
-	cursor: pointer;
-	flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 1.11vw;
+    height: 1.11vw;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
 }
 
 .eye img {
-	width: 16px;
-	height: 16px;
-	object-fit: contain;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
 }
 
 .forgotPass {
-	align-self: flex-start;
-	width: auto;
-	height: 1.78vh;
-	font-family: "GT Walsheim Pro", sans-serif;
-	font-weight: 400;
-	font-size: 0.97vw;
-	line-height: normal;
-	letter-spacing: 0;
-	text-align: left;
-	text-decoration: none;
-	color: #9ea0aa;
-	border-bottom: 1px solid #9ea0aa;
-}
-
-.buttons {
-	display: flex;
-	flex-direction: row;
-	justify-content: flex-start;
-	align-items: center;
-	width: 100%;
-	height: 4.57vh;
-	gap: 0.69vw;
-	padding: 0;
-	margin-top: 1.5vh;
-	border-radius: 0;
-}
-
-.errorText {
-	margin: 0;
-	color: #e53935;
-	font-family: "GT Walsheim Pro", sans-serif;
-	font-size: 0.83vw;
-	line-height: 1.2;
+    align-self: flex-start;
+    font-family: var(--font-primary);
+    font-weight: 400;
+    font-size: 0.97vw;
+    line-height: 1.2;
+    color: var(--color-secondary);
+    text-decoration: underline;
+    text-underline-offset: 0.22vh;
+    cursor: pointer;
 }
 
 .errorsBlock {
-	display: flex;
-	flex-direction: column;
-	align-self: flex-start;
-	gap: 0.45vh;
-	min-height: 2vh;
-	margin-top: 0.89vh;
+    display: flex;
+    flex-direction: column;
+    align-self: flex-start;
+    gap: 0.45vh;
+}
+
+.errorsBlock:empty {
+    display: none;
+}
+
+.errorText {
+    font-family: var(--font-primary);
+    font-size: 0.83vw;
+    line-height: 1.2;
+    color: #e53935;
+}
+
+.buttons {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    gap: 0.69vw;
+    margin-top: 2.67vh;
+}
+
+.cancel,
+.submit {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 2.71vw;
+    padding: 0 1.04vw;
+    font-family: var(--font-primary);
+    font-size: 0.91vw;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.05vw;
+    border-radius: 5vw;
+    cursor: pointer;
 }
 
 .cancel {
-	display: flex;
-	flex-direction: row;
-	justify-content: center;
-	align-items: center;
-	width: auto;
-	height: 4.57vh;
-	gap: 0.83vw;
-	padding: 1.34vh 1.11vw;
-	box-sizing: border-box;
-	background-color: transparent;
-	border: 1.5px solid #0c122a;
-	border-radius: 100px;
-	color: #0c122a;
-	cursor: pointer;
+    width: 7.86vw;
+
+    background-color: transparent;
+    border: 0.105vw solid var(--color-text);
+    color: var(--color-text);
 }
 
 .submit {
-	display: flex;
-	flex-direction: row;
-	justify-content: center;
-	align-items: center;
-	width: auto;
-	height: 4.57vh;
-	gap: 0.97vw;
-	padding: 1.34vh 1.11vw;
-	box-sizing: border-box;
-	background-color: #0c122a;
-	border: none;
-	border-radius: 100px;
-	color: #ffffff;
-	cursor: pointer;
+    width: 5.59vw;
+
+    background-color: var(--color-text);
+    border: none;
+    color: var(--color-bg);
 }
+
 .submit:disabled,
 .cancel:disabled {
-	opacity: 0.6;
-	cursor: not-allowed;
-}
-
-.spinner {
-	width: 16px;
-	height: 16px;
-	border: 2px solid rgba(255, 255, 255, 0.3);
-	border-top-color: #ffffff;
-	border-radius: 50%;
-	animation: spin 0.7s linear infinite;
-}
-
-@keyframes spin {
-	to {
-		transform: rotate(360deg);
-	}
+    opacity: 0.6;
+    cursor: not-allowed;
 }

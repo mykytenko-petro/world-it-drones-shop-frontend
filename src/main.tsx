@@ -1,15 +1,18 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { ApiProvider } from "@reduxjs/toolkit/query/react";
-import App from "./app/App.tsx";
-import { baseApi } from "./shared/api/baseApi.ts";
-import "./app/styles/tokens.css"
+import ReactModal from "react-modal";
 
+import App from "./app/App";
+import { AppProviders } from "./app/providers/AppProviders";
+
+import "./app/styles/global.css";
+
+ReactModal.setAppElement("#root");
 
 createRoot(document.getElementById("root")!).render(
-	<StrictMode>
-		<ApiProvider api={baseApi}>
-			<App />
-		</ApiProvider>
-	</StrictMode>,
+    <StrictMode>
+        <AppProviders>
+            <App />
+        </AppProviders>
+    </StrictMode>,
 );

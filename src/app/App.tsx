@@ -1,10 +1,5 @@
-import { Header } from "../shared/components/layout/Header";
+import { AppRouter } from "./router/AppRouter";
 
 export default function App() {
-	return (
-		<>
-			<Header />
-			<div></div>
-		</>
-	);
+    return <AppRouter />;
 }

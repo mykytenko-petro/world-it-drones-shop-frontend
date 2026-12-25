@@ -53,13 +53,9 @@ export function AuthModal({ onClose }: AuthModalProps) {
 		}
 	}
 
-	return (
-		<div className={styles.overlay}>
-			<div
-				className={styles.background}
-				// onClick={(e) => e.stopPropagation()}
-			>
-				<div className={styles.top}>
+return (
+    <>
+        <div className={styles.top}>
 					<div className={styles.title}>
 						<span className={styles.activeTab}>Авторизація</span>
 						<span> / </span>
@@ -156,15 +152,10 @@ export function AuthModal({ onClose }: AuthModalProps) {
 							className={styles.submit}
 							disabled={isLoading}
 						>
-							{isLoading ? (
-								<span className={styles.spinner} />
-							) : (
-								"УВІЙТИ"
-							)}
+							{isLoading ? "ВХІД..." : "УВІЙТИ"}
 						</button>
 					</div>
-				</form>
-			</div>
-		</div>
-	);
+        </form>
+    </>
+);
 }

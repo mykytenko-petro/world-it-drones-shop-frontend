@@ -1,0 +1,11 @@
+:root {
+    --color-bg: #ffffff;
+    --color-text: #0c122a;
+    --color-secondary: #9ea0aa;
+    --color-border: #ced0d4;
+
+    --font-primary: "GT Walsheim Pro", sans-serif;
+
+    --gap: 1.78vh;
+    --padding: 1.67vw;
+}
