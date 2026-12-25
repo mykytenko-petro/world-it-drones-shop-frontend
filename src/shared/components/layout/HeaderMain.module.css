@@ -45,3 +45,8 @@
 
 	justify-self: end;
 }
+
+.iconContainer button:hover svg path {
+  /* biome-ignore lint/complexity/noImportantStyles: <svgr plugin prevents normal fill assign> */
+  fill: #0c122a !important;
+}
