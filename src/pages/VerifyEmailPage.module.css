@@ -6,7 +6,7 @@
 	font-display: swap;
 }
 
-.verify-overlay {
+.backdrop {
 	position: fixed;
 	inset: 0;
 	z-index: 9999;
@@ -21,7 +21,7 @@
 	font-family: "GT Walsheim Pro", sans-serif;
 }
 
-.verify-box {
+.modal {
 	width: 447px;
 	max-width: 100%;
 	min-height: 193px;
@@ -34,14 +34,14 @@
 	justify-content: space-between;
 }
 
-.verify-head {
+.modalTop {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	gap: 16px;
 }
 
-.verify-head h2 {
+.modalTop h2 {
 	margin: 0;
 	font-size: 20px;
 	font-weight: 500;
@@ -49,7 +49,7 @@
 	color: #0C122A;
 }
 
-.verify-close {
+.closeBtn {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -58,7 +58,7 @@
 	text-decoration: none;
 }
 
-.verify-box p {
+.modal p {
 	margin: 24px 0 28px;
 	font-size: 14px;
 	font-weight: 500;
@@ -66,7 +66,15 @@
 	color: #9EA0AA;
 }
 
-.verify-action {
+.statusSuccess {
+	color: #0C122A;
+}
+
+.statusError {
+	color: #E53935;
+}
+
+.modalBtn {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
