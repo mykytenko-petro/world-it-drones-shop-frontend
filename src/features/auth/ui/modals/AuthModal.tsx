@@ -1,8 +1,10 @@
 import { useState } from "react";
-import closeImg from "../../../../assets/images/auth/close.png";
+import CloseIcon from "../../../../assets/icons/auth/close.svg?react";
 import eyeImg from "../../../../assets/images/auth/eye.png";
 import Modal from "../../../../shared/components/ui/Modal";
 import styles from "./AuthModal.module.css";
+import { Button } from "../../../../shared/components/ui/Button";
+
 
 interface AuthModalProps {
 	isOpen: boolean;
@@ -15,14 +17,23 @@ export function AuthModal({ isOpen, onClose }: AuthModalProps) {
 	const [status, setStatus] = useState<Status>("Authorization");
 
 	const headers = {
-		Authorization: <div>2232</div>,
+		Authorization: <p>
+			<Button onClick={() => setStatus("Authorization")}>Авторизація</Button> 
+			/
+			 <Button onClick={() => setStatus("Registration")}>Реєстрація</Button></p>,
 		Registration: <div></div>,
 		Success: <div></div>,
 	};
 
 	return (
 		<Modal isOpen={isOpen} onClose={onClose}>
-			<div className={styles.header}>{headers[status]}</div>
+			<div className={styles.header}>
+				{headers[status]}
+
+				<Button onClick={() => onClose()} className={styles.close}>
+					<CloseIcon />
+				</Button>
+			</div>
 
 			{/* <div className={styles.top}>
 				<div className={styles.title}>

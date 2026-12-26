@@ -1,5 +1,7 @@
 dialog {
-	width: 31.02vw;
+	position: relative;
+
+	width: 447px;
 
 	margin: auto;
 }
@@ -14,6 +16,19 @@ dialog::backdrop {
 	display: flex;
 
 	width: 100%;
+
+	padding: 16px 24px;
+
+	
+}
+
+.close {
+	position: absolute;
+	top: 8px;
+	right: 0;
+
+	width: 32px;
+	height: 32px;
 }
 
 /* .background {

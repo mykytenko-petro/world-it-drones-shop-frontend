@@ -4,7 +4,7 @@ import CartIcon from "../../../assets/icons/header/cart.svg?react";
 import UserIcon from "../../../assets/icons/header/user.svg?react";
 import logoheaderImg from "../../../assets/images/header/logoheader.png";
 import { AuthModal } from "../../../features/auth/ui/modals/AuthModal";
-import { IconButton } from "../ui/IconButton";
+import { Button } from "../ui/Button";
 import styles from "./HeaderMain.module.css";
 
 export function Header() {
@@ -24,13 +24,13 @@ export function Header() {
 				</Link>
 
 				<nav className={styles.iconContainer}>
-					<IconButton>
+					<Button>
 						<CartIcon />
-					</IconButton>
+					</Button>
 
-					<IconButton onClick={() => setIsAuthOpen(true)}>
+					<Button onClick={() => setIsAuthOpen(true)}>
 						<UserIcon />
-					</IconButton>
+					</Button>
 				</nav>
 			</div>
 
