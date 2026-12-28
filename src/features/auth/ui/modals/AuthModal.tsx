@@ -1,10 +1,9 @@
 import { useState } from "react";
 import CloseIcon from "../../../../assets/icons/auth/close.svg?react";
-import eyeImg from "../../../../assets/images/auth/eye.png";
-import Modal from "../../../../shared/components/ui/Modal";
-import styles from "./AuthModal.module.css";
 import { Button } from "../../../../shared/components/ui/Button";
-
+import Modal from "../../../../shared/components/ui/Modal";
+import AuthorizationForm from "../forms/AuthorizationForm";
+import styles from "./AuthModal.module.css";
 
 interface AuthModalProps {
 	isOpen: boolean;
@@ -16,83 +15,89 @@ type Status = "Authorization" | "Registration" | "Success";
 export function AuthModal({ isOpen, onClose }: AuthModalProps) {
 	const [status, setStatus] = useState<Status>("Authorization");
 
-	const headers = {
-		Authorization: <p>
-			<Button onClick={() => setStatus("Authorization")}>Авторизація</Button> 
-			/
-			 <Button onClick={() => setStatus("Registration")}>Реєстрація</Button></p>,
-		Registration: <div></div>,
-		Success: <div></div>,
+	const FORM_ID = "auth-modal-form";
+
+	const renderHeaderText = () => {
+		if (status === "Success") {
+			return "Реєстрація";
+		}
+
+		return (
+			<>
+				<Button
+					onClick={() => setStatus("Authorization")}
+					className={
+						status === "Registration" ? styles.disabled : undefined
+					}
+				>
+					Авторизація
+				</Button>
+				{" / "}
+				<Button
+					onClick={() => setStatus("Registration")}
+					className={
+						status === "Authorization" ? styles.disabled : undefined
+					}
+				>
+					Реєстрація
+				</Button>
+			</>
+		);
+	};
+
+	const renderContent = () => {
+		switch (status) {
+			case "Authorization":
+				return <AuthorizationForm />;
+			case "Registration":
+			case "Success":
+		}
+	};
+
+	const renderButtons = () => {
+		switch (status) {
+			case "Authorization":
+			case "Registration":
+				return (
+					<>
+						<Button className={styles.cancel} onClick={onClose}>
+							СКАСУВАТИ
+						</Button>
+						<Button
+							type="submit"
+							form={FORM_ID}
+							className={styles.submit}
+						>
+							{status === "Authorization"
+								? "УВІЙТИ"
+								: "ЗАРЕЄСТРУВАТИСЯ"}
+						</Button>
+					</>
+				);
+			case "Success":
+				return (
+					<Button className={styles.cancel} onClick={onClose}>
+						ПЕРЕЙТИ НА САЙТ
+					</Button>
+				);
+		}
 	};
 
 	return (
 		<Modal isOpen={isOpen} onClose={onClose}>
 			<div className={styles.header}>
-				{headers[status]}
+				<p className={styles.headerText}>{renderHeaderText()}</p>
 
-				<Button onClick={() => onClose()} className={styles.close}>
+				<Button onClick={onClose} className={styles.close}>
 					<CloseIcon />
 				</Button>
 			</div>
 
-			{/* <div className={styles.top}>
-				<div className={styles.title}>
-					<span className={styles.activeTab}>Авторизація</span>
-					<span> / </span>
-					<span className={styles.noactiveTab}>Реєстрація</span>
-				</div>
-				<button
-					type="button"
-					className={styles.close}
-					onClick={onClose}
-				>
-					<img src={closeImg} alt="Close" />
-				</button>
+			<div className={styles.content}>
+				{renderContent()}
+
+				<div className={styles.buttons}>{renderButtons()}</div>
 			</div>
-
-			<form className={styles.middle} noValidate>
-				<div className={styles.field}>
-					<div className={styles.textauth}>Email</div>
-					<input
-						className={styles.input}
-						id="email"
-						type="email"
-						placeholder="Введіть email"
-					/>
-				</div>
-
-				<div className={styles.field}>
-					<div className={styles.textauth}>Пароль</div>
-					<div className={styles.passwordWrapper}>
-						<input
-							className={styles.input}
-							id="password"
-							type="password"
-							placeholder="Введіть пароль"
-						/>
-						<button type="button" className={styles.eye}>
-							<img src={eyeImg} alt="Toggle password" />
-						</button>
-					</div>
-				</div>
-
-				<p className={styles.forgotPass}>Забули пароль?</p>
-
-				<div className={styles.errorsBlock} />
-
-				<div className={styles.buttons}>
-					<button
-						type="button"
-						className={styles.cancel}
-						onClick={onClose}
-					>
-						СКАСУВАТИ
-					</button>
-					<button type="submit" className={styles.submit}>
-						УВІЙТИ
-					</button>
-				</div>
-			</form> */}
 		</Modal>
 	);
 }

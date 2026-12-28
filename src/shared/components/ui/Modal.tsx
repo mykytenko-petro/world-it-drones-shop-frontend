@@ -6,6 +6,8 @@ import {
 	useRef,
 } from "react";
 
+import styles from "./Modal.module.css"
+
 interface ModalProps {
 	isOpen: boolean;
 	onClose: () => void;
@@ -40,6 +42,7 @@ export default function Modal({ isOpen, onClose, children }: ModalProps) {
 
 	return (
 		<dialog
+			className={styles.modal}
 			ref={ref}
 			onClose={onClose}
 			onClick={handleClick}

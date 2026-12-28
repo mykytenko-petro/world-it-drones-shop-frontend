@@ -1,3 +1,4 @@
+/* modal */
 dialog {
 	position: relative;
 
@@ -12,23 +13,52 @@ dialog::backdrop {
 	backdrop-filter: blur(8px);
 }
 
+dialog > * {
+	padding: 16px 24px;
+}
+
+/* header */
 .header {
 	display: flex;
 
 	width: 100%;
+}
 
-	padding: 16px 24px;
+.headerText {
+	font-size: 1.25rem;
 
-	
+	color: #0C122A;
+
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+.headerText button {
+	font: inherit;
+
+	color: inherit;
+}
+
+.headerText button.disabled {
+	color: #9EA0AA;
 }
 
 .close {
 	position: absolute;
 	top: 8px;
-	right: 0;
+	right: 12px;
 
 	width: 32px;
 	height: 32px;
+}
+
+/* content */
+
+.contentButton {
+	padding: 12px 16px;
+
+	border: 1.5px solid #0C122A;
+	border-radius: 100px;
 }
 
 /* .background {
