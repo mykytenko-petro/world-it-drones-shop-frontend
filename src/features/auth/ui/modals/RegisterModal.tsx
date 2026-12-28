@@ -2,8 +2,8 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import eyeHideIcon from "../../../assets/images/auth/eye-hide.png";
 import ModalCloseButton from "../../../assets/images/auth/ModalCloseButton.png";
-import "../../../assets/styles/register.css";
-import { useRegisterMutation } from "../api/authApi";
+import styles from "./Common.module.css";
+import { useRegisterMutation } from "../../api/authApi";
 
 interface RegisterFormValues {
 	name: string;
@@ -12,7 +12,7 @@ interface RegisterFormValues {
 	passwordConfirm: string;
 }
 
-export function RegisterForm({ onClose }: { onClose?: () => void }) {
+export function Regist({ onClose }: { onClose?: () => void }) {
 	const {
 		register,
 		handleSubmit,
@@ -40,18 +40,18 @@ export function RegisterForm({ onClose }: { onClose?: () => void }) {
 		}
 	}
 	return (
-		<div className="modal-overlay">
-			<div className="modal-box">
+		<div className={styles.modalOverlay}>
+			<div className={styles.modalBox}>
 				{sentEmail ? (
 					<>
-						<div className="modal-top">
+						<div className={styles.modalTop}>
 							<h2>Перевірте пошту</h2>
 							<button type="button" onClick={onClose}>
 								<img src={ModalCloseButton} alt="Закрити" />
 							</button>
 						</div>
 
-						<div className="field">
+						<div className={styles.field}>
 							<p>
 								Ми надіслали лист із підтвердженням на{" "}
 								<strong>{sentEmail}</strong>. Перейдіть за
@@ -59,8 +59,8 @@ export function RegisterForm({ onClose }: { onClose?: () => void }) {
 							</p>
 						</div>
 
-						<div className="actions">
-							<div className="buttons">
+						<div className={styles.actions}>
+							<div className={styles.buttons}>
 								<button
 									type="button"
 									className="btn-submit"
@@ -73,7 +73,7 @@ export function RegisterForm({ onClose }: { onClose?: () => void }) {
 					</>
 				) : (
 					<>
-						<div className="modal-top">
+						<div className={styles.modalTop}>
 							<h2>
 								<span>Авторизація / </span>Реєстрація
 							</h2>
@@ -87,8 +87,8 @@ export function RegisterForm({ onClose }: { onClose?: () => void }) {
 						</div>
 
 						<form onSubmit={handleSubmit(onSubmit)} noValidate>
-							<div className="form-a">
-								<div className="field">
+							<div className={styles.formA}>
+								<div className={styles.field}>
 									<label>Ім&apos;я</label>
 									<input
 										type="text"
@@ -103,7 +103,7 @@ export function RegisterForm({ onClose }: { onClose?: () => void }) {
 									)}
 								</div>
 
-								<div className="field">
+								<div className={styles.field}>
 									<label>Email</label>
 									<input
 										type="email"
@@ -122,9 +122,9 @@ export function RegisterForm({ onClose }: { onClose?: () => void }) {
 									)}
 								</div>
 
-								<div className="field">
+								<div className={styles.field}>
 									<label>Пароль</label>
-									<div className="pass-box">
+									<div className={styles.passBox}>
 										<input
 											type={
 												showPass ? "text" : "password"
@@ -162,9 +162,9 @@ export function RegisterForm({ onClose }: { onClose?: () => void }) {
 									)}
 								</div>
 
-								<div className="field">
+								<div className={styles.field}>
 									<label>Підтвердження пароля</label>
-									<div className="pass-box">
+									<div className={styles.passBox}>
 										<input
 											type={
 												showConfirm
@@ -203,21 +203,21 @@ export function RegisterForm({ onClose }: { onClose?: () => void }) {
 										</small>
 									)}
 								</div>
-								<a className="login-link">
+								<a className={styles.loginLinl}>
 									Вже є акаунт? Увійти
 								</a>
 
 								{serverError && (
-									<div className="field">
+									<div className={styles.field}>
 										<small>{serverError}</small>
 									</div>
 								)}
 							</div>
-							<div className="actions">
-								<div className="buttons">
+							<div className={styles.actions}>
+								<div className={styles.buttons}>
 									<button
 										type="button"
-										className="btn-cancel"
+										className={styles.btnCancel}
 										onClick={onClose}
 										disabled={isLoading}
 									>
@@ -225,17 +225,17 @@ export function RegisterForm({ onClose }: { onClose?: () => void }) {
 									</button>
 									<button
 										type="submit"
-										className="btn-submit"
+										className={styles.btnSubmit}
 										disabled={isLoading}
 									>
 										{isLoading ? (
-											<span className="spinner" />
+											<span className={styles.spinner} />
 										) : (
 											"Зареєструватися"
 										)}
 									</button>
 								</div>
-								<p className="terms">
+								<p className={styles.terms}>
 									При вході або реєстрації, я підтверджую
 									згоду з умовами{" "}
 									<a href="/terms">публічного договору</a>

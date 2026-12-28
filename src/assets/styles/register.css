@@ -1,4 +1,4 @@
-.modal-overlay {
+.modalOverlay {
 	position: fixed;
 	top: 0;
 	left: 0;
@@ -16,7 +16,7 @@
 	background: #0c122ab2;
 }
 
-.modal-box {
+.modalBox {
 	gap: 4.9vh;
 
 	width: 100%;
@@ -29,38 +29,38 @@
 	border-radius: 0.9vh;
 }
 
-.modal-top {
+.modalTop {
 	display: flex;
 
 	align-items: center;
 	justify-content: space-between;
 }
 
-.modal-top h2 {
+.modalTop h2 {
 	margin: 0;
 
 	font-size: 1.9vh;
 }
 
-.modal-top span {
+.modalTop span {
 	font-weight: 500;
 
 	color: #9ea0aa;
 }
 
-.modal-top button {
+.modalTop button {
 	background: none;
 	border: none;
 }
 
-.modal-top button img {
+.modalTop button img {
 	width: 2.22vw;
 	height: 3.6vh;
 
 	cursor: pointer;
 }
 
-.form-a {
+.formA {
 	display: flex;
 
 	flex-direction: column;
@@ -89,15 +89,15 @@
 	color: #dc2626;
 }
 
-.pass-box {
+.passBox {
 	position: relative;
 }
 
-.pass-box input {
+.passBox input {
 	padding-right: 2.4vw;
 }
 
-.pass-box button {
+.passBox button {
 	position: absolute;
 	top: 50%;
 	right: 0.7vw;
@@ -116,12 +116,12 @@
 	transform: translateY(-50%);
 }
 
-.pass-box button img {
+.passBox button img {
 	width: 1.1vw;
 	height: 1.7vh;
 }
 
-.login-link {
+.loginLink {
 	color: #9ea0aa;
 }
 
@@ -153,13 +153,13 @@
 	border-radius: 100px;
 }
 
-.btn-cancel {
+.btnCancel {
 	padding: 1.3vh 1.1vw;
 
 	background: #ffffff;
 }
 
-.btn-submit {
+.btnSubmit {
 	color: #ffffff;
 
 	background: #0c122a;
@@ -173,7 +173,7 @@
 	color: #b62d11;
 }
 
-.btn-submit:disabled {
+.btnSubmit:disabled {
 	cursor: not-allowed;
 
 	opacity: 0.7;
