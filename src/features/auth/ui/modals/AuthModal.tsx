@@ -4,7 +4,7 @@ import { Button } from "../../../../shared/components/ui/Button";
 import Modal from "../../../../shared/components/ui/Modal";
 import AuthorizationForm from "../forms/AuthorizationForm";
 import styles from "./AuthModal.module.css";
-import RegistrationForm  from "../forms/RegistrationForm";
+import {RegistrationForm } from "../forms/RegistrationForm";
 
 interface AuthModalProps {
 	isOpen: boolean;
@@ -51,25 +51,11 @@ export function AuthModal({ isOpen, onClose }: AuthModalProps) {
 			case "Authorization":
 				return <AuthorizationForm />;
 			case "Registration":
+				return <RegistrationForm />;
 			case "Success":
 		}
 	};
 
-	const renderButtons = () => {
-		switch (status) {
-			case "Authorization":
-			case "Registration":
-				return (
-					<RegistrationForm/>
-				);
-			case "Success":
-				return (
-					<Button className={styles.cancel} onClick={onClose}>
-						ПЕРЕЙТИ НА САЙТ
-					</Button>
-				);
-		}
-	};
 
 	return (
 		<Modal isOpen={isOpen} onClose={onClose}>
@@ -84,7 +70,6 @@ export function AuthModal({ isOpen, onClose }: AuthModalProps) {
 			<div className={styles.content}>
 				{renderContent()}
 
-				<div className={styles.buttons}>{renderButtons()}</div>
 			</div>
 		</Modal>
 	);
