@@ -58,6 +58,7 @@ export function RegistrationForm({ onClose }: { onClose?: () => void }) {
 								посиланням у листі, щоб завершити реєстрацію.
 							</p>
 						</div>
+						
 
 						<div className={styles.actions}>
 							<div className={styles.buttons}>
