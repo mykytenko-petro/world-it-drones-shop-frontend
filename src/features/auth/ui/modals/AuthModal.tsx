@@ -1,10 +1,9 @@
 import { useState } from "react";
-import CloseIcon from "../../../../assets/icons/auth/close.svg?react";
-import { Button } from "../../../../shared/components/ui/Button";
 import Modal from "../../../../shared/components/ui/Modal";
 import AuthorizationForm from "../forms/AuthorizationForm";
-import styles from "./AuthModal.module.css";
-import {RegistrationForm } from "../forms/RegistrationForm";
+import { RegistrationForm } from "../forms/RegistrationForm";
+import ModalCloseButton from "../../../../assets/images/auth/ModalCloseButton.png";
+import styles from "../forms/Common.module.css";
 
 interface AuthModalProps {
 	isOpen: boolean;
@@ -16,32 +15,28 @@ type Status = "Authorization" | "Registration" | "Success";
 export function AuthModal({ isOpen, onClose }: AuthModalProps) {
 	const [status, setStatus] = useState<Status>("Authorization");
 
-	const FORM_ID = "auth-modal-form";
-
 	const renderHeaderText = () => {
 		if (status === "Success") {
 			return "Реєстрація";
 		}
 
+		if (status === "Authorization") {
+			return (
+				<>
+					Авторизація /{" "}
+					<span onClick={() => setStatus("Registration")}>
+						Реєстрація
+					</span>
+				</>
+			);
+		}
+
 		return (
 			<>
-				<Button
-					onClick={() => setStatus("Authorization")}
-					className={
-						status === "Registration" ? styles.disabled : undefined
-					}
-				>
+				<span onClick={() => setStatus("Authorization")}>
 					Авторизація
-				</Button>
-				{" / "}
-				<Button
-					onClick={() => setStatus("Registration")}
-					className={
-						status === "Authorization" ? styles.disabled : undefined
-					}
-				>
-					Реєстрація
-				</Button>
+				</span>{" "}
+				/ Реєстрація
 			</>
 		);
 	};
@@ -49,27 +44,34 @@ export function AuthModal({ isOpen, onClose }: AuthModalProps) {
 	const renderContent = () => {
 		switch (status) {
 			case "Authorization":
-				return <AuthorizationForm />;
+				return <AuthorizationForm onClose={onClose} />;
 			case "Registration":
-				return <RegistrationForm />;
+				return (
+					<RegistrationForm
+						onClose={onClose}
+						onSuccess={() => setStatus("Success")}
+						onSwitchToLogin={() => setStatus("Authorization")}
+					/>
+				);
 			case "Success":
+				return <p>Реєстрація успішна!</p>;
 		}
 	};
 
 
 	return (
 		<Modal isOpen={isOpen} onClose={onClose}>
-			<div className={styles.header}>
-				<p className={styles.headerText}>{renderHeaderText()}</p>
+			<div className={styles.modalOverlay}>
+				<div className={styles.modalBox}>
+					<div className={styles.modalTop}>
+						<h2>{renderHeaderText()}</h2>
+						<button type="button" onClick={onClose}>
+							<img src={ModalCloseButton} alt="Закрити" />
+						</button>
+					</div>
 
-				<Button onClick={onClose} className={styles.close}>
-					<CloseIcon />
-				</Button>
-			</div>
-
-			<div className={styles.content}>
-				{renderContent()}
-
+					{renderContent()}
+				</div>
 			</div>
 		</Modal>
 	);

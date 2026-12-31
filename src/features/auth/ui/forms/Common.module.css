@@ -17,21 +17,22 @@
 }
 
 .modalBox {
-	gap: 4.9vh;
-
 	width: 100%;
-	max-width: 31vw;
-	max-height: 62.5vh;
-
-	padding: 1.7vh 1.6vw;
-
+	max-width: 447px;
+	max-height: 90vh;
+	overflow-y: auto; 
+	padding: 24px; 
+	gap: 24px;
 	background: #ffffff;
-	border-radius: 0.9vh;
+	border-radius: 10px;
+	display: flex;
+	flex-direction: column;
 }
+
 
 .modalTop {
 	display: flex;
-
+	cursor: pointer;
 	align-items: center;
 	justify-content: space-between;
 }
@@ -39,7 +40,7 @@
 .modalTop h2 {
 	margin: 0;
 
-	font-size: 1.9vh;
+	font-size: 20px;
 }
 
 .modalTop span {
@@ -54,8 +55,8 @@
 }
 
 .modalTop button img {
-	width: 2.22vw;
-	height: 3.6vh;
+	width: 32px;
+	height: 32px;
 
 	cursor: pointer;
 }
@@ -117,32 +118,36 @@
 }
 
 .passBox button img {
-	width: 1.1vw;
-	height: 1.7vh;
+	width: 16px;
+	height: 16px;
 }
 
 .loginLink {
 	color: #9ea0aa;
+	cursor: pointer;
 }
+
+.forgotPass {
+	color: #9ea0aa;
+}
+
 
 .actions {
 	display: flex;
-
 	flex-direction: column;
 }
 
 .actions .buttons {
 	display: flex;
-
 	flex-direction: row;
-
+	max-width: 400px;
 	gap: 0.7vw;
 }
 
 .actions .buttons button {
-	height: 4.8vh;
+	height: 41px;
 
-	font-size: 1.1vw;
+	font-size: 16px;
 	font-weight: 500;
 
 	text-transform: uppercase;
@@ -161,7 +166,7 @@
 
 .btnSubmit {
 	color: #ffffff;
-
+	padding: 1.3vh 1.1vw;
 	background: #0c122a;
 }
 
