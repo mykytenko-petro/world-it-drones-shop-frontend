@@ -60,13 +60,16 @@ export function AuthModal({ isOpen, onClose }: AuthModalProps) {
 			case "Registration":
 				return (
 					<>
-						<Button className={styles.cancel} onClick={onClose}>
+						<Button
+							className={styles.footerButton}
+							onClick={onClose}
+						>
 							СКАСУВАТИ
 						</Button>
 						<Button
 							type="submit"
 							form={FORM_ID}
-							className={styles.submit}
+							className={`${styles.footerButton} ${styles.submit}`}
 						>
 							{status === "Authorization"
 								? "УВІЙТИ"
@@ -96,7 +99,16 @@ export function AuthModal({ isOpen, onClose }: AuthModalProps) {
 			<div className={styles.content}>
 				{renderContent()}
 
-				<div className={styles.buttons}>{renderButtons()}</div>
+				<div className={styles.footer}>
+					<div className={styles.buttons}>{renderButtons()}</div>
+
+					{status === "Registration" ? (
+						<p className={styles.info}>
+							При вході або реєстрації, я підтверджую згоду<br/>
+							з умовами <span>публічного договору</span>
+						</p>
+					) : undefined}
+				</div>
 			</div>
 		</Modal>
 	);

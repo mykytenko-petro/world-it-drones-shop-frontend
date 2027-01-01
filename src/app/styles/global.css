@@ -8,6 +8,9 @@
 	margin: 0;
 
 	font-family: "GT Walsheim Pro", sans-serif;
+	font-weight: 400;
+
+	letter-spacing: 0.09em;
 }
 
 body {
