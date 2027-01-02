@@ -4,6 +4,7 @@ import { Button } from "../../../../shared/components/ui/Button";
 import Modal from "../../../../shared/components/ui/Modal";
 import AuthorizationForm from "../forms/AuthorizationForm";
 import styles from "./AuthModal.module.css";
+import { RegistrationForm } from "../forms/RegistrationForm";
 
 interface AuthModalProps {
 	isOpen: boolean;
@@ -48,9 +49,24 @@ export function AuthModal({ isOpen, onClose }: AuthModalProps) {
 	const renderContent = () => {
 		switch (status) {
 			case "Authorization":
-				return <AuthorizationForm />;
+				return (
+					<AuthorizationForm formId={FORM_ID} onSuccess={onClose} />
+				);
 			case "Registration":
+				return (
+					<RegistrationForm
+						formId={FORM_ID}
+						onSuccess={() => setStatus("Success")}
+					/>
+				);
 			case "Success":
+				return (
+					<p className={styles.successText}>
+						Ми надіслали лист із підтвердженням на вашу пошту.
+						Перейдіть за посиланням у листі, щоб завершити
+						реєстрацію.
+					</p>
+				);
 		}
 	};
 
@@ -60,13 +76,16 @@ export function AuthModal({ isOpen, onClose }: AuthModalProps) {
 			case "Registration":
 				return (
 					<>
-						<Button className={styles.cancel} onClick={onClose}>
+						<Button
+							className={styles.footerButton}
+							onClick={onClose}
+						>
 							СКАСУВАТИ
 						</Button>
 						<Button
 							type="submit"
 							form={FORM_ID}
-							className={styles.submit}
+							className={`${styles.footerButton} ${styles.submit}`}
 						>
 							{status === "Authorization"
 								? "УВІЙТИ"
@@ -76,7 +95,7 @@ export function AuthModal({ isOpen, onClose }: AuthModalProps) {
 				);
 			case "Success":
 				return (
-					<Button className={styles.cancel} onClick={onClose}>
+					<Button className={styles.footerButton} onClick={onClose}>
 						ПЕРЕЙТИ НА САЙТ
 					</Button>
 				);
@@ -96,7 +115,16 @@ export function AuthModal({ isOpen, onClose }: AuthModalProps) {
 			<div className={styles.content}>
 				{renderContent()}
 
-				<div className={styles.buttons}>{renderButtons()}</div>
+				<div className={styles.footer}>
+					<div className={styles.buttons}>{renderButtons()}</div>
+
+					{status === "Registration" ? (
+						<p className={styles.info}>
+							При вході або реєстрації, я підтверджую згоду
+							<br />з умовами <span>публічного договору</span>
+						</p>
+					) : undefined}
+				</div>
 			</div>
 		</Modal>
 	);

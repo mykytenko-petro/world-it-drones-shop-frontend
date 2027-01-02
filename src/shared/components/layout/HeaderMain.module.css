@@ -29,7 +29,7 @@
 }
 
 .pageLinkContainer > a {
-	font-size: 0.875rem;
+	font-size: 14px;
 
 	color: #9EA0AA;
 }
@@ -47,6 +47,6 @@
 }
 
 .iconContainer button:hover svg path {
-  /* biome-ignore lint/complexity/noImportantStyles: <svgr plugin prevents normal fill assign> */
-  fill: #0c122a !important;
+	/* biome-ignore lint/complexity/noImportantStyles: <svgr plugin prevents normal fill assign> */
+	fill: #0c122a !important;
 }
