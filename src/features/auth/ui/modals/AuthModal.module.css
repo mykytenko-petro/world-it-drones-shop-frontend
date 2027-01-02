@@ -1,0 +1,120 @@
+/* modal */
+dialog {
+	position: relative;
+
+	width: 447px;
+
+	margin: auto;
+}
+
+dialog::backdrop {
+	background-color: #0c122ab3;
+
+	backdrop-filter: blur(8px);
+}
+
+dialog > * {
+	padding: 16px 24px;
+}
+
+/* header */
+.header {
+	display: flex;
+
+	width: 100%;
+}
+
+.headerText {
+	font-size: 20px;
+	font-weight: 500;
+
+	color: #0c122a;
+
+	letter-spacing: 0;
+
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+.headerText button {
+	font: inherit;
+
+	color: inherit;
+}
+
+.headerText button.disabled {
+	color: #9ea0aa;
+}
+
+.close {
+	position: absolute;
+	top: 8px;
+	right: 12px;
+
+	width: 32px;
+	height: 32px;
+}
+
+/* content */
+.content {
+	display: flex;
+
+	flex-direction: column;
+
+	gap: 44px;
+}
+
+/* footer */
+.footer {
+	display: flex;
+
+	flex-direction: column;
+
+	gap: 16px;
+}
+
+.buttons {
+	display: flex;
+
+	gap: 10px;
+
+	width: 100%;
+}
+
+.footerButton {
+	padding: 12px 16px;
+
+	font-size: 14px;
+	font-weight: 500;
+
+	border: 2px solid #0c122a;
+	border-radius: 100px;
+}
+
+.footerButton.submit {
+	color: white;
+
+	background-color: #0c122a;
+}
+
+.info {
+	color: #9ea0aa;
+
+	letter-spacing: 0;
+}
+
+.info span {
+	color: #b62d11;
+
+	letter-spacing: inherit;
+}
+
+.successText {
+	font-size: 14px;
+
+	line-height: 1.4;
+
+	color: #9EA0AA;
+
+	letter-spacing: 0;
+}
