@@ -5,7 +5,7 @@ import styles from "./Common.module.css";
 import { PasswordField } from "../components/PasswordField";
 
 interface RegisterFormValues {
-	name: string;
+	firstName: string;
 	email: string;
 	password: string;
 	passwordConfirm: string;
@@ -58,11 +58,11 @@ export function RegistrationForm({ formId, onSuccess }: RegistrationFormProps) {
 						type="text"
 						placeholder="Введіть ім'я"
 						disabled={isLoading}
-						{...register("name", {
+						{...register("firstName", {
 							required: "Введіть ім'я",
 						})}
 					/>
-					{errors.name && <small>{errors.name.message}</small>}
+					{errors.firstName && <small>{errors.firstName.message}</small>}
 				</div>
 
 				<div className={styles.field}>
@@ -92,8 +92,8 @@ export function RegistrationForm({ formId, onSuccess }: RegistrationFormProps) {
 					registration={register("password", {
 						required: "Введіть пароль",
 						minLength: {
-							value: 6,
-							message: "Мінімум 6 символів",
+							value: 8,
+							message: "Мінімум 8 символів",
 						},
 					})}
 				/>
