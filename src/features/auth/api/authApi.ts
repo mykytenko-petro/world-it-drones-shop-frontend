@@ -10,7 +10,7 @@ export const authApi = baseApi.injectEndpoints({
 	endpoints: (builder) => ({
 		register: builder.mutation<RegisterResponse, RegisterRequest>({
 			query: (data) => ({
-				url: "/user/register",
+				url: "/auth/register",
 				method: "POST",
 				body: data,
 			}),
@@ -25,7 +25,7 @@ export const authApi = baseApi.injectEndpoints({
 		}),
 		logout: builder.mutation<void, void>({
 			query: () => ({
-				url: "/user/logout",
+				url: "/auth/logout",
 				method: "POST",
 			}),
 			invalidatesTags: ["Auth"],
