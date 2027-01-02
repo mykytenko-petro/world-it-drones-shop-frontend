@@ -34,7 +34,7 @@
 			},
 			"a11y": {
 				"useAltText": "off",
-				"noSvgWithoutTitle":"off"
+				"noSvgWithoutTitle": "off"
 			}
 		}
 	},

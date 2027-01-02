@@ -1,6 +1,17 @@
 @font-face {
-	font-family: GT Walsheim Pro;
-	src:
-		url("../../assets/fonts/GTWalsheimProRegular.woff2") format("woff2");
+	font-family: "GT Walsheim Pro";
+	font-style: normal;
 	font-weight: 400;
+
+	src: url("../../assets/fonts/GTWalsheimPro-Regular.woff2") format("woff2");
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "GT Walsheim Pro";
+	font-style: normal;
+	font-weight: 500;
+
+	src: url("../../assets/fonts/GTWalsheimPro-Medium.woff2") format("woff2");
+	font-display: swap;
 }

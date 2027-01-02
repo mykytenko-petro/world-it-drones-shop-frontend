@@ -1,170 +1,131 @@
 import { useState } from "react";
-import { useForm } from "react-hook-form";
-import type { FetchBaseQueryError } from "@reduxjs/toolkit/query";
+import CloseIcon from "../../../../assets/icons/auth/close.svg?react";
+import { Button } from "../../../../shared/components/ui/Button";
+import Modal from "../../../../shared/components/ui/Modal";
+import AuthorizationForm from "../forms/AuthorizationForm";
 import styles from "./AuthModal.module.css";
-import closeImg from "../../../../assets/images/auth/close.png";
-import eyeImg from "../../../../assets/images/auth/eye.png";
-import { useLoginMutation } from "../../api/authApi";
+import { RegistrationForm } from "../forms/RegistrationForm";
 
 interface AuthModalProps {
-	onClose?: () => void;
+	isOpen: boolean;
+	onClose: () => void;
 }
 
-interface LoginValues {
-	email: string;
-	password: string;
-}
+type Status = "Authorization" | "Registration" | "Success";
 
-export function AuthModal({ onClose }: AuthModalProps) {
-	const [showPassword, setShowPassword] = useState(false);
+export function AuthModal({ isOpen, onClose }: AuthModalProps) {
+	const [status, setStatus] = useState<Status>("Authorization");
 
-	const {
-		register,
-		handleSubmit,
-		setError,
-		formState: { errors },
-	} = useForm<LoginValues>({ mode: "onChange" });
+	const FORM_ID = "auth-modal-form";
 
-	const [loginUser, { isLoading }] = useLoginMutation();
-
-	async function onSubmit(data: LoginValues) {
-		try {
-			await loginUser(data).unwrap();
-			onClose?.();
-		} catch (error) {
-			const apiError = error as FetchBaseQueryError;
-			let message = "Не вдалося увійти. Спробуйте ще раз.";
-
-			if (apiError.status === 401) {
-				message = "Неправильний email або пароль";
-			} else if (
-				apiError.status === "FETCH_ERROR" ||
-				apiError.status === "TIMEOUT_ERROR"
-			) {
-				message = "Не вдалося з'єднатися із сервером";
-			} else if (
-				typeof apiError.status === "number" &&
-				apiError.status >= 500
-			) {
-				message = "Помилка сервера. Спробуйте пізніше";
-			}
-
-			setError("root", { message });
+	const renderHeaderText = () => {
+		if (status === "Success") {
+			return "Реєстрація";
 		}
-	}
 
-	return (
-		<div className={styles.overlay}>
-			<div
-				className={styles.background}
-				// onClick={(e) => e.stopPropagation()}
-			>
-				<div className={styles.top}>
-					<div className={styles.title}>
-						<span className={styles.activeTab}>Авторизація</span>
-						<span> / </span>
-						<span className={styles.noactiveTab}>Реєстрація</span>
-					</div>
-					<button
-						type="button"
-						className={styles.close}
-						onClick={onClose}
-					>
-						<img src={closeImg} alt="Close" />
-					</button>
-				</div>
-
-				<form
-					className={styles.middle}
-					noValidate
-					onSubmit={handleSubmit(onSubmit)}
+		return (
+			<>
+				<Button
+					onClick={() => setStatus("Authorization")}
+					className={
+						status === "Registration" ? styles.disabled : undefined
+					}
 				>
-					<div className={styles.field}>
-						<div className={styles.textauth}>Email</div>
-						<input
-							className={styles.input}
-							id="email"
-							type="email"
-							placeholder="Введіть email"
-							{...register("email", {
-								required: "Введіть email",
-								maxLength: {
-									value: 254,
-									message: "Email занадто довгий",
-								},
-								pattern: {
-									value: /^\S+@\S+\.\S+$/,
-									message: "Некоректний email",
-								},
-							})}
-						/>
-					</div>
+					Авторизація
+				</Button>
+				{" / "}
+				<Button
+					onClick={() => setStatus("Registration")}
+					className={
+						status === "Authorization" ? styles.disabled : undefined
+					}
+				>
+					Реєстрація
+				</Button>
+			</>
+		);
+	};
 
-					<div className={styles.field}>
-						<div className={styles.textauth}>Пароль</div>
-						<div className={styles.passwordWrapper}>
-							<input
-								className={styles.input}
-								id="password"
-								type={showPassword ? "text" : "password"}
-								placeholder="Введіть пароль"
-								{...register("password", {
-									required: "Введіть пароль",
-								})}
-							/>
-							<button
-								type="button"
-								className={styles.eye}
-								onClick={() => setShowPassword((prev) => !prev)}
-							>
-								<img src={eyeImg} alt="Toggle password" />
-							</button>
-						</div>
-					</div>
+	const renderContent = () => {
+		switch (status) {
+			case "Authorization":
+				return (
+					<AuthorizationForm formId={FORM_ID} onSuccess={onClose} />
+				);
+			case "Registration":
+				return (
+					<RegistrationForm
+						formId={FORM_ID}
+						onSuccess={() => setStatus("Success")}
+					/>
+				);
+			case "Success":
+				return (
+					<p className={styles.successText}>
+						Ми надіслали лист із підтвердженням на вашу пошту.
+						Перейдіть за посиланням у листі, щоб завершити
+						реєстрацію.
+					</p>
+				);
+		}
+	};
 
-					<p className={styles.forgotPass}>Забули пароль?</p>
-
-					<div className={styles.errorsBlock}>
-						{errors.email && (
-							<p className={styles.errorText}>
-								{errors.email.message}
-							</p>
-						)}
-						{errors.password && (
-							<p className={styles.errorText}>
-								{errors.password.message}
-							</p>
-						)}
-						{errors.root && (
-							<p className={styles.errorText}>
-								{errors.root.message}
-							</p>
-						)}
-					</div>
-
-					<div className={styles.buttons}>
-						<button
-							type="button"
-							className={styles.cancel}
+	const renderButtons = () => {
+		switch (status) {
+			case "Authorization":
+			case "Registration":
+				return (
+					<>
+						<Button
+							className={styles.footerButton}
 							onClick={onClose}
-							disabled={isLoading}
 						>
 							СКАСУВАТИ
-						</button>
-						<button
+						</Button>
+						<Button
 							type="submit"
-							className={styles.submit}
-							disabled={isLoading}
+							form={FORM_ID}
+							className={`${styles.footerButton} ${styles.submit}`}
 						>
-							{isLoading ? (
-								<span className={styles.spinner} />
-							) : (
-								"УВІЙТИ"
-							)}
-						</button>
-					</div>
-				</form>
+							{status === "Authorization"
+								? "УВІЙТИ"
+								: "ЗАРЕЄСТРУВАТИСЯ"}
+						</Button>
+					</>
+				);
+			case "Success":
+				return (
+					<Button className={styles.footerButton} onClick={onClose}>
+						ПЕРЕЙТИ НА САЙТ
+					</Button>
+				);
+		}
+	};
+
+	return (
+		<Modal isOpen={isOpen} onClose={onClose}>
+			<div className={styles.header}>
+				<p className={styles.headerText}>{renderHeaderText()}</p>
+
+				<Button onClick={onClose} className={styles.close}>
+					<CloseIcon />
+				</Button>
 			</div>
-		</div>
+
+			<div className={styles.content}>
+				{renderContent()}
+
+				<div className={styles.footer}>
+					<div className={styles.buttons}>{renderButtons()}</div>
+
+					{status === "Registration" ? (
+						<p className={styles.info}>
+							При вході або реєстрації, я підтверджую згоду
+							<br />з умовами <span>публічного договору</span>
+						</p>
+					) : undefined}
+				</div>
+			</div>
+		</Modal>
 	);
 }
