@@ -6,7 +6,7 @@ import {
 	useRef,
 } from "react";
 
-import styles from "./Modal.module.css"
+import styles from "./Modal.module.css";
 
 interface ModalProps {
 	isOpen: boolean;
